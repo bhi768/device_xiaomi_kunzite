@@ -10,8 +10,7 @@
 #define TORCH_BRIGHTNESS      "brightness"
 #define TORCH_MAX_BRIGHTNESS  "max_brightness"
 #define SWITCH_ON             255
-
-#define TORCH_LIMIT           300
+#define TORCH_LIMIT           150
 
 static std::string kTorch0Path =
     "/sys/devices/platform/soc/c42d000.qcom,spmi/spmi-0/0-05/"
@@ -49,11 +48,11 @@ bool supportsSetTorchModeExt() {
 }
 
 int32_t getTorchDefaultStrengthLevelExt() {
-    return 100;
+    return TORCH_LIMIT / 2;
 }
 
 int32_t getTorchMaxStrengthLevelExt() {
-    return TORCH_LIMIT;
+    return TORCH_LIMIT / 2;
 }
 
 int32_t getTorchStrengthLevelExt() {
@@ -61,7 +60,6 @@ int32_t getTorchStrengthLevelExt() {
 }
 
 void setTorchStrengthLevelExt(int32_t torchStrength, bool enabled) {
-
     if (torchStrength > TORCH_LIMIT) torchStrength = TORCH_LIMIT;
     if (torchStrength < 0) torchStrength = 0;
 
