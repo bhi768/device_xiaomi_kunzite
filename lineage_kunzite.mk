@@ -7,17 +7,20 @@
 $(call inherit-product, $(SRC_TARGET_DIR)/product/core_64_bit_only.mk)
 $(call inherit-product, $(SRC_TARGET_DIR)/product/full_base_telephony.mk)
 
-TARGET_SCREEN_WIDTH := 1080
-TARGET_CALL_RECORDING_SUPPORTED := true
+TARGET_BOOT_ANIMATION_RES := 1080
+TARGET_DISABLE_EPPE := true
+TARGET_HAS_UDFPS := true
+TARGET_INCLUDE_ACCORD := false
+TARGET_INCLUDE_BCR := false
 TARGET_SUPPORTS_QUICK_TAP := false
 
 # Inherit some common Lineage stuff.
-$(call inherit-product, vendor/custom/config/common_full_phone.mk)
+$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
 # Inherit from kunzite device
 $(call inherit-product, device/xiaomi/kunzite/device.mk)
 
-PRODUCT_NAME := custom_kunzite
+PRODUCT_NAME := lineage_kunzite
 PRODUCT_DEVICE := kunzite
 PRODUCT_MANUFACTURER := Xiaomi
 PRODUCT_BRAND := Redmi

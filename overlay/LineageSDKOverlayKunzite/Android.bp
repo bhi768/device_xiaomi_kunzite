@@ -4,6 +4,6 @@
 //
 
 runtime_resource_overlay {
-    name: "ApertureOverlayKunzite",
-    product_specific: true,
+    name: "LineageSDKOverlayKunzite",
+    system_ext_specific: true,
 }
